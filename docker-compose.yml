@@ -1,4 +1,21 @@
 services:
+  app:
+    build:
+      context: .
+      target: builder
+    ports: ["3000:3000"]
+    environment:
+      DATABASE_URL: postgresql://postgres:secret@db:5432/linkpulse
+      REDIS_URL: redis://redis:6379
+    volumes:
+      - .:/app
+      - /app/node_modules
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+        
   # The PostgreSQL Database
   db:
     image: postgres:16-alpine
@@ -6,7 +23,7 @@ services:
       POSTGRES_DB: linkpulse
       POSTGRES_PASSWORD: secret
     ports:
-      - "5432:5432"
+      - "5433:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
