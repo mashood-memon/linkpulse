@@ -20,6 +20,7 @@ jobs:
           node-version: '20'
           cache: 'npm'
       - run: npm ci --frozen-lockfile
+      - run: npx prisma generate
       - run: npm run lint
       - run: npm run type-check
 
