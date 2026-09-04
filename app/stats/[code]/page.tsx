@@ -1,5 +1,6 @@
 import { prisma } from '@/lib/db';
 import { notFound } from 'next/navigation';
+import Link from 'next/link';
 
 export default async function StatsPage({ params }: { params: Promise<{ code: string }> }) {
   const { code } = await params;
@@ -53,9 +54,9 @@ export default async function StatsPage({ params }: { params: Promise<{ code: st
         </div>
 
         <div className="mt-10">
-          <a href="/" className="text-blue-600 hover:underline font-medium">
+          <Link href="/" className="text-blue-600 hover:underline font-medium">
             ← Back to Home
-          </a>
+          </Link>
         </div>
       </div>
     </div>

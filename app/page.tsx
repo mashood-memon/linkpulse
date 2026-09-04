@@ -29,8 +29,12 @@ export default function Home() {
 
       const data = await res.json();
       setShortUrl(`${window.location.origin}/api/${data.code}`);
-    } catch (err: any) {
-      setError(err.message || 'An error occurred');
+    } catch (err) {
+      if (err instanceof Error) {
+        setError(err.message);
+      } else {
+        setError('An error occurred');
+      }
     } finally {
       setIsLoading(false);
     }
