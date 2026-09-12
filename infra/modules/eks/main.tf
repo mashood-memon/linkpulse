@@ -24,6 +24,7 @@ module "eks" {
 
       instance_types = ["t3.medium"] # Small instance type for cost-effective demo
       capacity_type  = "ON_DEMAND"
+      ami_type       = "AL2_x86_64"
     }
   }
 }
