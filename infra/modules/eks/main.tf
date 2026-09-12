@@ -22,7 +22,7 @@ module "eks" {
       max_size     = 3
       desired_size = 2
 
-      instance_types = ["t3.medium"] # Small instance type for cost-effective demo
+      instance_types = ["t3.small"] # Confirmed Free Tier eligible in this account
       capacity_type  = "ON_DEMAND"
       ami_type       = "AL2_x86_64"
     }
