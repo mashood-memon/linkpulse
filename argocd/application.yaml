@@ -1,0 +1,25 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: linkpulse-staging
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/mashood-memon/linkpulse.git
+    targetRevision: main
+    path: helm/linkpulse
+    helm:
+      valueFiles:
+        - values.staging.yaml
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: linkpulse-staging
+  syncPolicy:
+    automated:
+      prune: true        # Automatically remove resources deleted from git
+      selfHeal: true     # Revert manual changes made directly via kubectl
+    syncOptions:
+      - CreateNamespace=true

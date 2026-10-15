@@ -1,0 +1,14 @@
+apiVersion: v2
+name: linkpulse
+description: A Helm chart for LinkPulse URL shortener and click analytics service
+type: application
+version: 0.1.0
+appVersion: "1.0.0"
+keywords:
+  - linkpulse
+  - url-shortener
+  - nextjs
+  - devops
+maintainers:
+  - name: Mashood
+    email: me.mashood@gmail.com

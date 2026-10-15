@@ -1,0 +1,79 @@
+# Default values for linkpulse.
+# This is a YAML-formatted file.
+# Declare variables to be passed into your templates.
+
+env: development
+
+replicaCount: 1
+
+image:
+  repository: ghcr.io/mashood-memon/linkpulse
+  pullPolicy: IfNotPresent
+  tag: "latest"
+
+imagePullSecrets: []
+nameOverride: ""
+fullnameOverride: ""
+
+# Security context aligned with the non-root runner user in Dockerfile
+podSecurityContext:
+  runAsNonRoot: true
+  runAsUser: 1001
+
+securityContext:
+  allowPrivilegeEscalation: false
+  capabilities:
+    drop:
+      - ALL
+
+service:
+  type: ClusterIP
+  port: 3000
+
+# Probes targeting /api/health
+probes:
+  readiness:
+    path: /api/health
+    port: 3000
+    initialDelaySeconds: 10
+    periodSeconds: 5
+  liveness:
+    path: /api/health
+    port: 3000
+    initialDelaySeconds: 30
+    periodSeconds: 15
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 500m
+    memory: 512Mi
+
+hpa:
+  enabled: false
+  minReplicas: 2
+  maxReplicas: 10
+  targetCPUUtilizationPercentage: 70
+
+ingress:
+  enabled: false
+  className: "nginx"
+  clusterIssuer: "letsencrypt-prod"
+  rateLimit: "100"
+  host: "linkpulse.example.com"
+  tls:
+    enabled: false
+    secretName: "linkpulse-tls"
+
+secret:
+  name: "linkpulse-secrets"
+  databaseUrlKey: "database-url"
+  redisUrlKey: "redis-url"
+  createPlaceholder: false
+  databaseUrl: ""
+  redisUrl: ""
+
+networkPolicy:
+  enabled: true
